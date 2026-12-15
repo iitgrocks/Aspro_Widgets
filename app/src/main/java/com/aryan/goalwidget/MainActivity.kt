@@ -122,12 +122,9 @@ class MainActivity : AppCompatActivity() {
         if (unitInput.text.isEmpty()) unitInput.setText(s.unit)
 
         val odds = s.oddsPercent?.let { "$it%" } ?: "Needs 3 days"
-        val txt = "PROGRESS: ${GoalStorage.fmt(s.done)} / ${GoalStorage.fmt(s.target)} ${s.unit}
-" +
-            "DAYS LEFT: ${s.daysLeft}  |  STATUS: ${s.statusChip}
-" +
-            "NEED/DAY: ${GoalStorage.fmt(s.needPerDay)}  |  PACE: ${GoalStorage.fmt(s.pace)}/day
-" +
+        val txt = "PROGRESS: ${GoalStorage.fmt(s.done)} / ${GoalStorage.fmt(s.target)} ${s.unit}\n" +
+            "DAYS LEFT: ${s.daysLeft}  |  STATUS: ${s.statusChip}\n" +
+            "NEED/DAY: ${GoalStorage.fmt(s.needPerDay)}  |  PACE: ${GoalStorage.fmt(s.pace)}/day\n" +
             "STREAK: ${s.streak}d  |  ODDS: $odds  |  PROJ: ${GoalStorage.fmt(s.projected)}"
         summaryView.text = txt
     }
